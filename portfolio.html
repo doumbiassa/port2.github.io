@@ -1,0 +1,1125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Data Engineer Portfolio – Moussa Doumbia, Ph.D.</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Portfolio of Moussa Doumbia, Ph.D., Data Engineer showcasing projects in ETL, streaming, lakehouse, and cloud data platforms." />
+
+  <!-- Optional Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #050816;
+      --bg-alt: #0a1022;
+      --card-bg: #0f172a;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.12);
+      --accent-2: #22c55e;
+      --text: #e5e7eb;
+      --muted: #9ca3af;
+      --border: rgba(148, 163, 184, 0.3);
+      --shadow-soft: 0 20px 45px rgba(15, 23, 42, 0.8);
+      --radius-xl: 18px;
+      --radius-full: 999px;
+      --transition: 200ms ease;
+      --max-width: 1120px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      background: radial-gradient(circle at top, #111827 0, #020617 45%, #020617 100%);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    main {
+      min-height: 100vh;
+    }
+
+    .wrapper {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 1.5rem 1.25rem 3rem;
+    }
+
+    /* Top Navigation */
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(18px);
+      background: radial-gradient(circle at top, rgba(15,23,42,0.94), rgba(15,23,42,0.86));
+      border-bottom: 1px solid rgba(148, 163, 184, 0.35);
+      padding: 0.7rem 1.25rem;
+      border-radius: 999px;
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.75);
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+    }
+
+    .nav-logo {
+      width: 36px;
+      height: 36px;
+      border-radius: var(--radius-full);
+      background: radial-gradient(circle at 30% 0, #38bdf8, #22c55e 55%, #0ea5e9 100%);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      color: #0b1120;
+      font-size: 1rem;
+      box-shadow: 0 0 0 2px rgba(15,23,42,0.85), 0 0 35px rgba(56,189,248,0.5);
+    }
+
+    .nav-title {
+      font-size: 0.98rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      color: var(--muted);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      font-size: 0.9rem;
+    }
+
+    .nav-links a {
+      padding: 0.4rem 0.9rem;
+      border-radius: var(--radius-full);
+      color: var(--muted);
+      border: 1px solid transparent;
+      transition: background var(--transition), color var(--transition), border-color var(--transition);
+    }
+
+    .nav-links a:hover {
+      background: rgba(15, 23, 42, 0.95);
+      border-color: rgba(148, 163, 184, 0.6);
+      color: var(--text);
+    }
+
+    .nav-links .primary-link {
+      background: linear-gradient(135deg, #38bdf8, #22c55e);
+      color: #020617;
+      font-weight: 600;
+      box-shadow: 0 12px 30px rgba(22, 163, 74, 0.45);
+      border-color: transparent;
+    }
+
+    .nav-links .primary-link:hover {
+      filter: brightness(1.05);
+      transform: translateY(-1px);
+    }
+
+    .nav-menu-toggle {
+      display: none;
+      width: 32px;
+      height: 32px;
+      border-radius: var(--radius-full);
+      border: 1px solid rgba(148,163,184,0.5);
+      background: rgba(15,23,42,0.9);
+      color: var(--text);
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    /* Hero Section */
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 3.2fr) minmax(0, 2.3fr);
+      gap: 2.4rem;
+      align-items: center;
+      padding: 1.5rem 0 2.5rem;
+    }
+
+    .hero-heading {
+      font-size: 2.3rem;
+      line-height: 1.1;
+      margin-bottom: 0.8rem;
+      font-weight: 700;
+    }
+
+    .hero-heading span {
+      background: linear-gradient(135deg, #38bdf8, #22c55e);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-subtitle {
+      font-size: 0.95rem;
+      color: var(--muted);
+      margin-bottom: 1.2rem;
+      max-width: 34rem;
+    }
+
+    .hero-name {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 0.4rem;
+    }
+
+    .hero-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.3rem;
+    }
+
+    .pill {
+      border-radius: var(--radius-full);
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      padding: 0.25rem 0.7rem;
+      font-size: 0.75rem;
+      color: var(--muted);
+      background: rgba(15,23,42,0.95);
+    }
+
+    .pill-accent {
+      border-color: rgba(56, 189, 248, 0.7);
+      background: linear-gradient(135deg, rgba(56,189,248,0.12), rgba(34,197,94,0.09));
+      color: #e0f2fe;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 0.1rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      padding: 0.6rem 1.1rem;
+      border-radius: var(--radius-full);
+      border: 1px solid transparent;
+      font-size: 0.9rem;
+      cursor: pointer;
+      background: none;
+      color: var(--text);
+      transition: all var(--transition);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #38bdf8, #22c55e);
+      color: #020617;
+      font-weight: 600;
+      box-shadow: 0 14px 35px rgba(37, 99, 235, 0.45);
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.05);
+      transform: translateY(-1px);
+    }
+
+    .btn-ghost {
+      border-color: rgba(148, 163, 184, 0.6);
+      background: rgba(15, 23, 42, 0.96);
+      color: var(--muted);
+    }
+
+    .btn-ghost:hover {
+      background: rgba(15, 23, 42, 1);
+      color: var(--text);
+    }
+
+    .hero-right {
+      display: grid;
+      gap: 1rem;
+    }
+
+    /* Profile picture card */
+    .hero-photo-card {
+      background: radial-gradient(circle at top left, #0f172a, #020617 70%);
+      border-radius: 26px;
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      padding: 0.9rem;
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 2fr);
+      gap: 0.9rem;
+      align-items: center;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .hero-photo-wrapper {
+      border-radius: 999px;
+      overflow: hidden;
+      border: 2px solid rgba(56,189,248,0.7);
+      box-shadow: 0 0 0 4px rgba(15,23,42,0.95);
+      max-width: 120px;
+      margin-inline: auto;
+    }
+
+    .hero-photo-wrapper img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .hero-photo-text {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .hero-photo-text strong {
+      color: #e5e7eb;
+    }
+
+    .hero-card {
+      background: radial-gradient(circle at top left, #0f172a, #020617 70%);
+      border-radius: 26px;
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      padding: 1.2rem 1rem;
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .hero-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.6rem;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .hero-metrics {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.5rem;
+    }
+
+    .metric-badge {
+      border-radius: 999px;
+      background: rgba(15,23,42,0.96);
+      border: 1px solid rgba(148, 163, 184, 0.45);
+      padding: 0.3rem 0.75rem;
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .metric-badge strong {
+      color: var(--accent);
+    }
+
+    .hero-mini-table {
+      margin-top: 0.5rem;
+      border-radius: 18px;
+      background: rgba(15,23,42,0.96);
+      border: 1px solid rgba(30,64,175,0.8);
+      padding: 0.55rem 0.65rem;
+      font-size: 0.72rem;
+    }
+
+    .hero-mini-table-header {
+      display: flex;
+      justify-content: space-between;
+      color: var(--muted);
+      margin-bottom: 0.15rem;
+    }
+
+    .hero-mini-table-row {
+      display: flex;
+      justify-content: space-between;
+      padding-top: 0.15rem;
+      color: #e5e7eb;
+    }
+
+    .hero-tag-floating {
+      position: absolute;
+      bottom: 0.9rem;
+      right: 0.9rem;
+      font-size: 0.7rem;
+      padding: 0.3rem 0.7rem;
+      background: rgba(15,23,42,0.96);
+      border-radius: 999px;
+      border: 1px solid var(--accent-soft);
+      color: var(--muted);
+    }
+
+    /* Section titles */
+    .section {
+      margin-top: 2.5rem;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .section-title {
+      font-size: 1.3rem;
+      font-weight: 600;
+    }
+
+    .section-subtitle {
+      font-size: 0.85rem;
+      color: var(--muted);
+      max-width: 26rem;
+    }
+
+    /* Skills section */
+    .skills-grid {
+      display: grid;
+      gap: 1rem;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    }
+
+    .skill-card {
+      background: var(--bg-alt);
+      border-radius: var(--radius-xl);
+      border: 1px solid var(--border);
+      padding: 0.9rem 0.95rem;
+      box-shadow: 0 14px 30px rgba(15, 23, 42, 0.78);
+    }
+
+    .skill-card h3 {
+      font-size: 0.9rem;
+      margin-bottom: 0.25rem;
+      color: #e5e7eb;
+    }
+
+    .skill-card p {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 0.5rem;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.3rem;
+    }
+
+    .badge {
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      background: rgba(15,23,42,0.9);
+      border: 1px solid rgba(148,163,184,0.45);
+      font-size: 0.7rem;
+      color: var(--muted);
+    }
+
+    .badge-strong {
+      border-color: rgba(56,189,248,0.7);
+      color: #e0f2fe;
+      background: var(--accent-soft);
+    }
+
+    /* Projects */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.1rem;
+    }
+
+    .project-card {
+      background: var(--card-bg);
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      padding: 0.95rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      box-shadow: 0 18px 38px rgba(15, 23, 42, 0.85);
+      transform: translateY(0);
+      transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .project-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 0 0, rgba(56,189,248,0.12), transparent 60%);
+      opacity: 0;
+      transition: opacity var(--transition);
+      pointer-events: none;
+    }
+
+    .project-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 24px 55px rgba(15, 23, 42, 1);
+      border-color: rgba(56,189,248,0.7);
+    }
+
+    .project-card:hover::before {
+      opacity: 1;
+    }
+
+    .project-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.75rem;
+    }
+
+    .project-title {
+      font-size: 0.98rem;
+      font-weight: 600;
+    }
+
+    .project-tag {
+      font-size: 0.7rem;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      background: rgba(15,23,42,0.95);
+      border: 1px solid rgba(148,163,184,0.6);
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .project-desc {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .project-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      margin-top: 0.1rem;
+    }
+
+    .project-link-row {
+      margin-top: 0.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .project-link-row a {
+      font-size: 0.8rem;
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    .project-link-row span {
+      font-size: 0.7rem;
+      color: var(--muted);
+    }
+
+    /* Timeline */
+    .timeline {
+      border-left: 1px solid rgba(148,163,184,0.4);
+      margin-top: 0.7rem;
+      padding-left: 0.9rem;
+    }
+
+    .timeline-item {
+      position: relative;
+      padding: 0.4rem 0 0.8rem;
+    }
+
+    .timeline-dot {
+      position: absolute;
+      left: -1.15rem;
+      top: 0.45rem;
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      background: var(--accent);
+      box-shadow: 0 0 0 4px rgba(56,189,248,0.2);
+    }
+
+    .timeline-title {
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+
+    .timeline-meta {
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+
+    /* Contact / Footer */
+    .contact-card {
+      margin-top: 1.3rem;
+      border-radius: 20px;
+      background: var(--bg-alt);
+      border: 1px solid var(--border);
+      padding: 1rem 1.1rem;
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.9);
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2.2fr);
+      gap: 1rem;
+      align-items: center;
+    }
+
+    .contact-text {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .contact-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 0.5rem;
+    }
+
+    .contact-pill {
+      font-size: 0.8rem;
+      padding: 0.35rem 0.7rem;
+      border-radius: var(--radius-full);
+      border: 1px solid rgba(148,163,184,0.5);
+      color: var(--muted);
+    }
+
+    .contact-form {
+      display: grid;
+      gap: 0.45rem;
+      font-size: 0.8rem;
+    }
+
+    .field-group {
+      display: grid;
+      gap: 0.2rem;
+    }
+
+    .field-group label {
+      color: var(--muted);
+    }
+
+    .field-group input,
+    .field-group textarea {
+      background: rgba(15,23,42,0.98);
+      border-radius: 12px;
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      padding: 0.4rem 0.6rem;
+      font-family: inherit;
+      font-size: 0.8rem;
+      color: var(--text);
+      resize: vertical;
+      min-height: 36px;
+    }
+
+    .field-group input:focus,
+    .field-group textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px rgba(56,189,248,0.5);
+    }
+
+    footer {
+      margin-top: 1.8rem;
+      font-size: 0.75rem;
+      color: var(--muted);
+      text-align: center;
+      padding-bottom: 0.75rem;
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .hero {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .hero-photo-card {
+        grid-template-columns: minmax(0, 1fr);
+        text-align: center;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .nav {
+        border-radius: 18px;
+        padding-inline: 0.9rem;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .nav-menu-toggle {
+        display: inline-flex;
+      }
+
+      .nav-links.mobile-open {
+        position: absolute;
+        top: 3.1rem;
+        right: 0.6rem;
+        background: rgba(15,23,42,0.98);
+        border-radius: 14px;
+        border: 1px solid rgba(148,163,184,0.5);
+        flex-direction: column;
+        padding: 0.6rem;
+        box-shadow: 0 16px 38px rgba(15,23,42,0.95);
+        z-index: 30;
+      }
+
+      .hero-heading {
+        font-size: 1.8rem;
+      }
+
+      .contact-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 480px) {
+      .wrapper {
+        padding-inline: 1rem;
+      }
+
+      .hero-card {
+        padding-inline: 0.8rem;
+      }
+
+      .projects-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main>
+    <div class="wrapper">
+
+      <!-- NAVBAR -->
+      <header class="nav">
+        <div class="nav-left">
+          <div class="nav-logo">MD</div>
+          <div class="nav-title">Moussa Doumbia, Ph.D. · Data Engineer</div>
+        </div>
+        <button class="nav-menu-toggle" aria-label="Toggle menu">
+          ☰
+        </button>
+        <nav class="nav-links" id="navLinks">
+          <a href="#projects">Projects</a>
+          <a href="#skills">Skills</a>
+          <a href="#experience">Experience</a>
+          <a href="#contact" class="primary-link">Contact</a>
+        </nav>
+      </header>
+
+      <!-- HERO -->
+      <section class="hero" aria-labelledby="hero-heading">
+        <div>
+          <p class="hero-name">Moussa Doumbia, Ph.D. · Data Engineer</p>
+          <h1 class="hero-heading" id="hero-heading">
+            Data Engineer focused on <span>reliable pipelines</span> & <span>scalable analytics</span>.
+          </h1>
+          <p class="hero-subtitle">
+            I design, build, and maintain modern data platforms: batch & streaming pipelines, lakehouses,
+            and analytics-ready warehouses in the cloud.
+          </p>
+
+          <div class="hero-pills">
+            <span class="pill pill-accent">ETL / ELT · Airflow · dbt</span>
+            <span class="pill">Spark & Big Data</span>
+            <span class="pill">Kafka & Streaming</span>
+            <span class="pill">AWS · GCP · Snowflake</span>
+          </div>
+
+          <div class="hero-actions">
+            <a href="#projects" class="btn btn-primary">
+              View Data Projects →
+            </a>
+            <a href="#contact" class="btn btn-ghost">
+              Download Résumé (PDF)
+            </a>
+          </div>
+        </div>
+
+        <aside class="hero-right" aria-label="Summary and profile photo">
+          <!-- PROFILE PICTURE CARD -->
+          <div class="hero-photo-card">
+            <div class="hero-photo-wrapper">
+              <!-- Replace moussa-profile.jpg with your actual file name or a URL -->
+              <img src="moussa-profile.jpg" alt="Photo of Moussa Doumbia, Ph.D." />
+            </div>
+            <div class="hero-photo-text">
+              <strong>Moussa Doumbia, Ph.D.</strong><br />
+              Data Engineer & Educator with experience in building end-to-end data pipelines, teaching data science and
+              machine learning, and designing scalable cloud data architectures.
+            </div>
+          </div>
+
+          <!-- STATS CARD -->
+          <div class="hero-card">
+            <div class="hero-card-header">
+              <span>Data Engineering Snapshot</span>
+              <span>Last updated: 2025</span>
+            </div>
+            <div class="hero-metrics">
+              <span class="metric-badge"><strong>5+</strong> End-to-end DE projects</span>
+              <span class="metric-badge"><strong>3</strong> Cloud platforms</span>
+              <span class="metric-badge"><strong>Streaming</strong> & batch workloads</span>
+            </div>
+            <div class="hero-mini-table">
+              <div class="hero-mini-table-header">
+                <span>Domain</span>
+                <span>Stack</span>
+              </div>
+              <div class="hero-mini-table-row">
+                <span>Batch ETL</span>
+                <span>Airflow · dbt · Snowflake</span>
+              </div>
+              <div class="hero-mini-table-row">
+                <span>Streaming</span>
+                <span>Kafka · Spark Streaming</span>
+              </div>
+              <div class="hero-mini-table-row">
+                <span>Lakehouse</span>
+                <span>PySpark · Delta Lake</span>
+              </div>
+            </div>
+            <div class="hero-tag-floating">
+              Open to data engineering roles · Remote / Hybrid
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <!-- SKILLS -->
+      <section class="section" id="skills" aria-labelledby="skills-heading">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title" id="skills-heading">Core Skills</h2>
+            <p class="section-subtitle">
+              A quick overview of the technologies and concepts I use to design, build, and operate data platforms.
+            </p>
+          </div>
+        </div>
+
+        <div class="skills-grid">
+          <article class="skill-card">
+            <h3>Data Engineering Foundations</h3>
+            <p>Strong in Python, SQL, and Linux with a focus on production-grade code and reproducible pipelines.</p>
+            <div class="badge-row">
+              <span class="badge badge-strong">Python</span>
+              <span class="badge badge-strong">SQL</span>
+              <span class="badge">Pandas</span>
+              <span class="badge">Git · GitHub</span>
+              <span class="badge">Testing · Logging</span>
+            </div>
+          </article>
+
+          <article class="skill-card">
+            <h3>ETL & Orchestration</h3>
+            <p>Building reliable, observable batch pipelines from ingestion to analytics-ready layers.</p>
+            <div class="badge-row">
+              <span class="badge badge-strong">Apache Airflow</span>
+              <span class="badge badge-strong">dbt</span>
+              <span class="badge">REST / JSON APIs</span>
+              <span class="badge">Data Quality</span>
+            </div>
+          </article>
+
+          <article class="skill-card">
+            <h3>Big Data & Lakehouse</h3>
+            <p>Experience processing large datasets using Spark and Lakehouse patterns.</p>
+            <div class="badge-row">
+              <span class="badge badge-strong">PySpark</span>
+              <span class="badge">Delta Lake</span>
+              <span class="badge">Parquet · ORC</span>
+              <span class="badge">Medallion Architecture</span>
+            </div>
+          </article>
+
+          <article class="skill-card">
+            <h3>Streaming & Cloud</h3>
+            <p>Designing streaming pipelines and deploying workloads to cloud-native data platforms.</p>
+            <div class="badge-row">
+              <span class="badge badge-strong">Kafka</span>
+              <span class="badge">Spark Streaming</span>
+              <span class="badge">AWS · GCP</span>
+              <span class="badge">S3 · BigQuery · Redshift</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- PROJECTS -->
+      <section class="section" id="projects" aria-labelledby="projects-heading">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title" id="projects-heading">Selected Data Engineering Projects</h2>
+            <p class="section-subtitle">
+              End-to-end projects demonstrating batch, streaming, lakehouse, and cloud data platform skills. Each project includes a
+              reproducible codebase and architecture overview.
+            </p>
+          </div>
+        </div>
+
+        <div class="projects-grid">
+          <!-- Project 1 -->
+          <article class="project-card">
+            <div class="project-header">
+              <div>
+                <h3 class="project-title">Batch ETL: Airflow + dbt + Snowflake</h3>
+                <p class="project-desc">
+                  Built a daily ELT pipeline that ingests API data into S3, stages raw data in Snowflake, and uses dbt to
+                  create analytics-ready fact and dimension tables.
+                </p>
+              </div>
+              <span class="project-tag">Batch · ELT</span>
+            </div>
+
+            <div class="project-meta">
+              <span class="badge">Airflow</span>
+              <span class="badge">dbt</span>
+              <span class="badge">Snowflake</span>
+              <span class="badge">S3</span>
+              <span class="badge">Python</span>
+            </div>
+
+            <div class="project-link-row">
+              <a href="#" target="_blank" rel="noreferrer">
+                View on GitHub →
+              </a>
+              <span>Includes DAGs, dbt models, and schema docs</span>
+            </div>
+          </article>
+
+          <!-- Project 2 -->
+          <article class="project-card">
+            <div class="project-header">
+              <div>
+                <h3 class="project-title">Real-Time Analytics: Kafka + Spark Streaming</h3>
+                <p class="project-desc">
+                  Designed a streaming pipeline that processes simulated clickstream events in real time, aggregates metrics in
+                  micro-batches, and writes them to S3 and Redshift.
+                </p>
+              </div>
+              <span class="project-tag">Streaming</span>
+            </div>
+
+            <div class="project-meta">
+              <span class="badge">Kafka</span>
+              <span class="badge">Spark Structured Streaming</span>
+              <span class="badge">S3</span>
+              <span class="badge">Redshift</span>
+              <span class="badge">Docker</span>
+            </div>
+
+            <div class="project-link-row">
+              <a href="#" target="_blank" rel="noreferrer">
+                View on GitHub →
+              </a>
+              <span>Focus on event-time windows & fault tolerance</span>
+            </div>
+          </article>
+
+          <!-- Project 3 -->
+          <article class="project-card">
+            <div class="project-header">
+              <div>
+                <h3 class="project-title">Data Lakehouse: PySpark + Delta Lake</h3>
+                <p class="project-desc">
+                  Implemented a Bronze–Silver–Gold Lakehouse on top of a data lake, using Delta tables, time travel, and
+                  optimized queries for BI tools.
+                </p>
+              </div>
+              <span class="project-tag">Lakehouse</span>
+            </div>
+
+            <div class="project-meta">
+              <span class="badge">PySpark</span>
+              <span class="badge">Delta Lake</span>
+              <span class="badge">Parquet</span>
+              <span class="badge">Medallion Architecture</span>
+            </div>
+
+            <div class="project-link-row">
+              <a href="#" target="_blank" rel="noreferrer">
+                View on GitHub →
+              </a>
+              <span>Includes notebooks, diagrams, and benchmarks</span>
+            </div>
+          </article>
+
+          <!-- Project 4 -->
+          <article class="project-card">
+            <div class="project-header">
+              <div>
+                <h3 class="project-title">Cloud Data Platform on AWS</h3>
+                <p class="project-desc">
+                  Built an event-driven data platform using Lambda, S3, Glue, and Athena, with scheduled ingestion and a
+                  QuickSight dashboard for stakeholders.
+                </p>
+              </div>
+              <span class="project-tag">Cloud · AWS</span>
+            </div>
+
+            <div class="project-meta">
+              <span class="badge">AWS Lambda</span>
+              <span class="badge">S3</span>
+              <span class="badge">Glue</span>
+              <span class="badge">Athena</span>
+              <span class="badge">QuickSight</span>
+            </div>
+
+            <div class="project-link-row">
+              <a href="#" target="_blank" rel="noreferrer">
+                View on GitHub →
+              </a>
+              <span>Terraform-ready infrastructure layout</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- EXPERIENCE / TIMELINE -->
+      <section class="section" id="experience" aria-labelledby="experience-heading">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title" id="experience-heading">Experience & Learning Path</h2>
+            <p class="section-subtitle">
+              A brief timeline of how I developed my data engineering skills: from core programming to modern cloud-native
+              pipelines.
+            </p>
+          </div>
+        </div>
+
+        <div class="timeline">
+          <article class="timeline-item">
+            <div class="timeline-dot"></div>
+            <h3 class="timeline-title">Foundations: Python, SQL & Linux</h3>
+            <p class="timeline-meta">Deep work in scripting, data wrangling, and performance-focused SQL.</p>
+          </article>
+
+          <article class="timeline-item">
+            <div class="timeline-dot"></div>
+            <h3 class="timeline-title">ETL & Orchestration</h3>
+            <p class="timeline-meta">Built Airflow DAGs, dbt models, and ELT workflows for realistic datasets.</p>
+          </article>
+
+          <article class="timeline-item">
+            <div class="timeline-dot"></div>
+            <h3 class="timeline-title">Big Data, Streaming & Lakehouse</h3>
+            <p class="timeline-meta">Hands-on with Spark, Kafka, and Delta Lake for large-scale & real-time workloads.</p>
+          </article>
+
+          <article class="timeline-item">
+            <div class="timeline-dot"></div>
+            <h3 class="timeline-title">Cloud Data Platforms</h3>
+            <p class="timeline-meta">Designed and deployed pipelines to AWS / GCP using managed services.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- CONTACT -->
+      <section class="section" id="contact" aria-labelledby="contact-heading">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title" id="contact-heading">Let’s Work Together</h2>
+            <p class="section-subtitle">
+              Interested in collaborating, hiring, or just discussing data platform design? Feel free to reach out via email or LinkedIn.
+            </p>
+          </div>
+        </div>
+
+        <div class="contact-card">
+          <div class="contact-grid">
+            <div>
+              <p class="contact-text">
+                I’m currently focusing on data engineering roles where I can design robust data models, implement reliable
+                pipelines, and collaborate with analysts & ML engineers to deliver meaningful insights.
+              </p>
+
+              <div class="contact-links">
+                <!-- Replace with your real links -->
+                <a href="mailto:you@example.com" class="contact-pill">you@example.com</a>
+                <a href="#" class="contact-pill">LinkedIn</a>
+                <a href="#" class="contact-pill">GitHub</a>
+              </div>
+            </div>
+
+            <!-- Simple form (non-functional by default) -->
+            <form class="contact-form">
+              <div class="field-group">
+                <label for="name">Name</label>
+                <input id="name" type="text" placeholder="Your name" />
+              </div>
+              <div class="field-group">
+                <label for="email">Email</label>
+                <input id="email" type="email" placeholder="your@email.com" />
+              </div>
+              <div class="field-group">
+                <label for="message">Message</label>
+                <textarea id="message" rows="3" placeholder="Briefly describe what you’d like to discuss."></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary" style="justify-content:center; margin-top:0.2rem;">
+                Send Message (UI only)
+              </button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <footer>
+        © <span id="year"></span> Moussa Doumbia, Ph.D. · Data Engineer. Built with HTML & CSS.
+      </footer>
+    </div>
+  </main>
+
+  <script>
+    // Update year in footer
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Mobile nav toggle
+    const toggle = document.querySelector(".nav-menu-toggle");
+    const navLinks = document.getElementById("navLinks");
+
+    toggle.addEventListener("click", () => {
+      navLinks.classList.toggle("mobile-open");
+    });
+
+    // Close menu when clicking a link (mobile)
+    Array.from(navLinks.querySelectorAll("a")).forEach(link => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("mobile-open");
+      });
+    });
+  </script>
+</body>
+</html>
